@@ -1,0 +1,118 @@
+﻿@model IEnumerable<Nestora.Models.OwnerMessages>
+
+@{
+    ViewData["Title"] = "Inbox";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet"
+      href="~/css/owner-message.css"
+      asp-append-version="true" />
+
+<div class="message-page">
+    <a asp-controller="Owner"
+       asp-action="Dashboard" class="back-btn">
+        ← back to Dashboard
+    </a>  
+
+
+
+<div class="owner-page">
+
+    <div class="page-header">
+
+        <div>
+
+            <h1>Inbox</h1>
+
+            <p>Messages from interested buyers and tenants.</p>
+
+        </div>
+
+        <form method="get" class="search-box">
+
+            <input type="text"
+                   name="search"
+                   value="@Context.Request.Query["search"]"
+                   placeholder="Search by sender, property or subject..." />
+
+        </form>
+
+    </div>
+
+    <div class="message-list">
+
+        @if (Model.Any())
+        {
+            @foreach (var item in Model)
+            {
+                <a asp-action="MessageDetails"
+                   asp-route-id="@item.Id"
+                   class="message-card @(item.IsRead ? "" : "unread")">
+
+                    <div class="message-left">
+
+                        <div class="avatar">
+                            @item.SenderName.Substring(0, 1).ToUpper()
+                        </div>
+
+                        <div class="message-content">
+
+                            <h3>@item.SenderName</h3>
+
+                            <strong>@item.Subject</strong>
+
+                            <p>
+                                <i data-lucide="building-2"></i>
+                                @item.Property.Title
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="message-right">
+
+                        <div class="message-date">
+                            @item.SentAt.ToString("dd MMM yyyy")
+                        </div>
+
+                        @if (!item.IsRead)
+                        {
+                            <span class="status-badge">
+                                New
+                            </span>
+                        }
+
+                    </div>
+
+                </a>
+            }
+        }
+        else
+        {
+            <div class="empty-box">
+
+                <i data-lucide="mail-search"></i>
+
+                <h2>No Messages Yet</h2>
+
+                <p>
+                    When someone contacts you about your property,
+                    their message will appear here.
+                </p>
+
+            </div>
+        }
+
+    </div>
+  </div>
+</div>
+
+@section Scripts{
+
+        <script>
+            lucide.createIcons();
+        </script>
+
+}

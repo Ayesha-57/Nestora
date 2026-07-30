@@ -1,0 +1,91 @@
+﻿@model Nestora.Models.OwnerMessages
+
+@{
+    ViewData["Title"] = "Message";
+    
+}
+
+<link rel="stylesheet"
+      href="~/css/message-details.css"
+      asp-append-version="true" />
+
+
+<div class="message-page">
+
+    <a asp-action="Messages" class="back-btn">
+        ← Back to Inbox
+    </a>
+
+    <div class="message-card">
+
+        <div class="message-header">
+
+            <div class="sender">
+
+                <div class="avatar">
+                    @Model.SenderName.Substring(0, 1)
+                </div>
+
+                <div>
+                    <h2>@Model.SenderName</h2>
+                    <p>@Model.SenderEmail</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="info-grid">
+
+            <div class="info-title">Property</div>
+            <div>@Model.Property.Title</div>
+
+            <div class="info-title">Subject</div>
+            <div>@Model.Subject</div>
+
+            <div class="info-title">Received</div>
+            <div>@Model.SentAt.ToString("dd MMM yyyy hh:mm tt")</div>
+
+        </div>
+
+        <div class="message-box">
+            @Model.Message
+        </div>
+
+        <div class="message-actions">
+
+            <a href="mailto:@Model.SenderEmail?subject=Re:@Model.Subject"
+               class="primary-btn">
+
+                <i data-lucide="reply"></i>
+
+                Reply
+
+            </a>
+
+            <form asp-action="DeleteMessage"
+                  asp-controller="Owner"
+                  method="post"
+                  onsubmit="return confirm('Delete this message?');">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden"
+                       name="id"
+                       value="@Model.Id" />
+
+                <button type="submit"
+                        class="delete-btn">
+
+                    <i data-lucide="trash-2"></i>
+
+                    Delete
+
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,440 @@
+﻿@model Nestora.ViewModels.OwnerDashboardViewModel
+
+@{
+    ViewData["Title"] = "Owner Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet"
+      href="~/css/owner-dashboard.css"
+      asp-append-version="true" />
+
+<div class="owner-dashboard">
+
+    <!-- Header Banner -->
+    <div class="owner-header">
+        <div class="header-left">
+            <span class="owner-badge">
+                OWNER PANEL
+            </span>
+            <h1>
+                Welcome Back, @Model.OwnerName 
+            </h1>
+            <p>
+                Manage your listings, monitor performance,
+                and grow your real estate business from one place.
+            </p>
+        </div>
+        <div class="header-right">
+            <a asp-controller="Property"
+               asp-action="ListProperty"
+               class="primary-btn">
+                <i data-lucide="plus-circle"></i>
+                Add Property
+            </a>
+            <a asp-controller="Property"
+               asp-action="MyProperties"
+               class="secondary-btn">
+                <i data-lucide="building-2"></i>
+                My Listings
+            </a>
+            <a asp-controller="Owner"
+               asp-action="Messages"
+               class="secondary-btn">
+                <i data-lucide="mail"></i>
+                Inbox
+                @if (Model.NewMessages > 0)
+                {
+                    <span class="notification-count">
+                        @Model.NewMessages
+                    </span>
+                }
+                @if (ViewBag.UnreadMessages > 0)
+                {
+                    <span class="badge">
+                        @ViewBag.UnreadMessages
+                    </span>
+                }
+            </a>
+        </div>
+    </div>
+
+    <!-- Stats Grid Row -->
+    <div class="owner-stats-grid">
+        <div class="owner-stat-card">
+            <div class="stat-icon total">
+                <i data-lucide="building-2"></i>
+            </div>
+            <div class="stat-content">
+                <h2>@Model.TotalProperties</h2>
+                <span>Total Listings</span>
+            </div>
+        </div>
+
+        <div class="owner-stat-card">
+            <div class="stat-icon verified">
+                <i data-lucide="badge-check"></i>
+            </div>
+            <div class="stat-content">
+                <h2>@Model.VerifiedProperties</h2>
+                <span>Verified</span>
+            </div>
+        </div>
+
+        <div class="owner-stat-card">
+            <div class="stat-icon pending">
+                <i data-lucide="clock-3"></i>
+            </div>
+            <div class="stat-content">
+                <h2>@Model.PendingProperties</h2>
+                <span>Pending Review</span>
+            </div>
+        </div>
+
+        <div class="owner-stat-card">
+            <div class="stat-icon favorite">
+                <i data-lucide="heart"></i>
+            </div>
+            <div class="stat-content">
+                <h2>@Model.TotalFavorites</h2>
+                <span>Favorites</span>
+            </div>
+        </div>
+
+        <div class="owner-stat-card">
+            <div class="stat-icon sale">
+                <i data-lucide="badge-dollar-sign"></i>
+            </div>
+            <div class="stat-content">
+                <h2>@Model.SaleProperties</h2>
+                <span>For Sale</span>
+            </div>
+        </div>
+
+        <div class="owner-stat-card">
+            <div class="stat-icon rent">
+                <i data-lucide="key-round"></i>
+            </div>
+            <div class="stat-content">
+                <h2>@Model.RentProperties</h2>
+                <span>For Rent</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Listings Section -->
+    <div class="owner-section">
+        <div class="section-title">
+            <div>
+                <h2>Recent Listings</h2>
+                <p>Your latest property listings.</p>
+            </div>
+            <a asp-controller="Property"
+               asp-action="MyProperties"
+               class="view-all-btn">
+                View All
+            </a>
+        </div>
+
+        <div class="listing-table-card">
+            <table class="listing-table">
+                <thead>
+                    <tr>
+                        <th>Property</th>
+                        <th>City</th>
+                        <th>Purpose</th>
+                        <th>Status</th>
+                        <th>Price</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.RecentProperties.Any())
+                    {
+                        @foreach (var property in Model.RecentProperties)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="property-info">
+                                        <img src="@property.ImageUrl"
+                                             alt="@property.Title" />
+                                        <span>@property.Title</span>
+                                    </div>
+                                </td>
+                                <td>@property.City</td>
+                                <td>@property.Purpose</td>
+                                <td>
+                                    @if (property.IsVerified)
+                                    {
+                                        <span class="status verified-status">
+                                            Verified
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="status pending-status">
+                                            Pending
+                                        </span>
+                                    }
+                                </td>
+                                <td>
+                                    PKR @property.Price.ToString("N0")
+                                </td>
+                                <td>
+                                    <a asp-controller="Property"
+                                       asp-action="Details"
+                                       asp-route-id="@property.Id"
+                                       class="table-btn">
+                                        View
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="empty-table">
+                                You haven't listed any properties yet.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Analytics Section -->
+    <div class="owner-section">
+        <div class="section-title">
+            <div>
+                <h2>Analytics</h2>
+                <p>Your listing performance at a glance.</p>
+            </div>
+        </div>
+
+        <div class="charts-grid">
+            <div class="chart-card">
+                <h3>Sale vs Rent</h3>
+                <canvas id="saleRentChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h3>Verification Status</h3>
+                <canvas id="verificationChart"></canvas>
+            </div>
+
+            <div class="chart-card full-width">
+                <h3>Monthly Listings</h3>
+                <canvas id="monthlyChart"></canvas>
+            </div>
+
+            <div class="chart-card full-width">
+                <h3>Top Cities</h3>
+                <canvas id="cityChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Widgets Section -->
+    <div class="owner-section">
+        <div class="dashboard-widgets">
+
+            <!-- Quick Actions Widget -->
+            <div class="widget-card">
+                <h3>Quick Actions</h3>
+                <div class="quick-actions-grid">
+                    <a asp-controller="Property"
+                       asp-action="ListProperty"
+                       class="action-btn">
+                        <i data-lucide="plus-circle"></i>
+                        <span>Add Property</span>
+                    </a>
+
+                    <a asp-controller="Property"
+                       asp-action="MyProperties"
+                       class="action-btn">
+                        <i data-lucide="building-2"></i>
+                        <span>My Listings</span>
+                    </a>
+
+                    <a asp-controller="Owner"
+                       asp-action="Messages"
+                       class="action-btn">
+                        <i data-lucide="mail"></i>
+                        <span>Inbox</span>
+                        @if (Model.NewMessages > 0)
+                        {
+                            <span class="badge">@Model.NewMessages</span>
+                        }
+                    </a>
+
+                    <a asp-controller="Favourite"
+                       asp-action="Index"
+                       class="action-btn">
+                        <i data-lucide="heart"></i>
+                        <span>Favorites</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Recent Messages Widget -->
+            <div class="widget-card">
+                <h3>Recent Messages</h3>
+                @if (Model.RecentMessages.Any())
+                {
+                    <div class="widget-list">
+                        @foreach (var message in Model.RecentMessages)
+                        {
+                            <div class="widget-item">
+                                <div>
+                                    <strong>@message.SenderName</strong>
+                                    <p>@message.Subject</p>
+                                </div>
+                                <small>@message.SentAt.ToString("dd MMM")</small>
+                            </div>
+                        }
+                    </div>
+                    <a asp-controller="Owner"
+                       asp-action="Messages"
+                       class="view-link">
+                        View All →
+                    </a>
+                }
+                else
+                {
+                    <p class="empty-text">No messages yet.</p>
+                }
+            </div>
+
+            <!-- Pending Verification Widget -->
+            <div class="widget-card">
+                <h3>Pending Verification</h3>
+                @if (Model.PendingVerification.Any())
+                {
+                    <div class="widget-list">
+                        @foreach (var property in Model.PendingVerification)
+                        {
+                            <div class="widget-item">
+                                <div>
+                                    <strong>@property.Title</strong>
+                                    <p>@property.City</p>
+                                </div>
+                                <span class="status pending-status">Pending</span>
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <p class="empty-text">No pending properties.</p>
+                }
+            </div>
+
+            <!-- Performance Summary Widget -->
+            <div class="widget-card">
+                <h3>Performance Summary</h3>
+                <div class="performance-summary-content">
+                    @if (Model.TopProperty != null)
+                    {
+                        <div class="summary-block">
+                            <span class="summary-label">Highest Priced</span>
+                            <strong class="summary-value">@Model.TopProperty.Title</strong>
+                            <span class="summary-sub">PKR @Model.TopProperty.Price.ToString("N0")</span>
+                        </div>
+                    }
+
+                    @if (Model.LatestListing != null)
+                    {
+                        <div class="summary-divider"></div>
+                        <div class="summary-block">
+                            <span class="summary-label">Latest Listing</span>
+                            <strong class="summary-value">@Model.LatestListing.Title</strong>
+                            <span class="summary-sub">@Model.LatestListing.CreatedAt.ToString("dd MMM yyyy")</span>
+                        </div>
+                    }
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        // Custom color palette configurations matching Emerald, Gold, and White
+        const emeraldColor = '#059669';
+        const goldColor = '#D97706';
+        const lightEmerald = '#10B981';
+
+        new Chart(document.getElementById('saleRentChart'),{
+            type:'doughnut',
+            data:{
+                labels:['Sale','Rent'],
+                datasets:[{
+                    data:[@Model.SaleProperties,@Model.RentProperties],
+                    backgroundColor: [emeraldColor, goldColor],
+                    borderWidth: 0
+                }]
+            }
+        });
+
+        new Chart(document.getElementById('verificationChart'),{
+            type:'pie',
+            data:{
+                labels:['Verified','Pending'],
+                datasets:[{
+                    data:[@Model.VerifiedProperties,@Model.PendingProperties],
+                    backgroundColor: [emeraldColor, goldColor],
+                    borderWidth: 0
+                }]
+            }
+        });
+
+        new Chart(document.getElementById('monthlyChart'),{
+            type:'line',
+            data:{
+                labels:@Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.MonthLabels)),
+                datasets:[{
+                    label:'Listings',
+                    data:@Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.MonthlyListings)),
+                    borderColor: emeraldColor,
+                    backgroundColor: 'rgba(5, 150, 105, 0.1)',
+                    borderWidth: 3,
+                    tension:.35,
+                    fill:true
+                }]
+            },
+            options:{
+                responsive:true,
+                plugins:{
+                    legend:{ display:false }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('cityChart'),{
+            type:'bar',
+            data:{
+                labels:@Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.CityLabels)),
+                datasets:[{
+                    label:'Properties',
+                    data:@Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.CityPropertyCounts)),
+                    backgroundColor: emeraldColor,
+                    borderRadius: 6
+                }]
+            },
+            options:{
+                responsive:true,
+                plugins:{
+                    legend:{ display:false }
+                }
+            }
+        });
+
+        lucide.createIcons();
+    </script>
+}
