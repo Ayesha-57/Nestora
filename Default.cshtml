@@ -1,0 +1,77 @@
+﻿@model Nestora.ViewModels.AdminNotificationViewModel
+
+<div class="notification-dropdown">
+
+    <div class="notification-header">
+
+        <h4>Notifications</h4>
+        @if (Model.TotalNotifications > 0)
+        {
+            <span>@Model.TotalNotifications New</span>
+        }
+        else
+        {
+            <span>No New</span>
+        }
+
+    </div>
+
+    @if (!Model.Messages.Any() && !Model.PendingProperties.Any())
+    {
+        <div class="notification-empty">
+
+            You're all caught up 
+
+        </div>
+    }
+
+    @foreach (var item in Model.Messages)
+    {
+        <div class="notification-item">
+
+            <div>
+
+                <strong>@item.Name</strong>
+
+                <p>New contact message</p>
+
+                <small>@item.SentAt.ToString("dd MMM hh:mm")</small>
+
+            </div>
+
+            <a asp-controller="Admin"
+               asp-action="MessageDetails"
+               asp-route-id="@item.Id">
+
+                View
+
+            </a>
+
+        </div>
+    }
+
+    @foreach (var property in Model.PendingProperties)
+    {
+        <div class="notification-item">
+
+            <div>
+
+                <strong>@property.Title</strong>
+
+                <p>Awaiting verification</p>
+
+                <small>@property.CreatedAt.ToString("dd MMM hh:mm")</small>
+
+            </div>
+
+            <a asp-controller="Admin"
+               asp-action="Verification">
+
+                Verify
+
+            </a>
+
+        </div>
+    }
+
+</div>
