@@ -1,0 +1,48 @@
+﻿@model IEnumerable<Nestora.Models.Favorite>
+
+@{
+    ViewData["Title"] = "My Favorites";
+}
+
+<div class="container mt-5">
+
+    <h1>My Favorites ❤️</h1>
+
+    <div class="row">
+
+        @foreach (var item in Model)
+        {
+            <div class="col-lg-4 mb-4">
+
+                <div class="card">
+
+                    <img src="@item.Property.ImageUrl"
+                         class="card-img-top" />
+
+                    <div class="card-body">
+
+                        <h5>@item.Property.Title</h5>
+
+                        <p>
+                            PKR @item.Property.Price.ToString("N0")
+                        </p>
+
+                        <a asp-controller="Property"
+                           asp-action="Details"
+                           asp-route-id="@item.Property.Id"
+                           class="btn btn-warning">
+
+                            View Property
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>
