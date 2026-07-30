@@ -1,0 +1,170 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1" />
+
+    <title>@ViewData["Title"] - Nestora Admin</title>
+
+    <link rel="stylesheet"
+          href="~/css/admin.css"
+          asp-append-version="true" />
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body>
+
+    <div class="admin-wrapper">
+
+        <aside class="sidebar">
+
+            <div class="logo">
+
+                <h2>Nestora</h2>
+
+                <span>Administration</span>
+
+            </div>
+
+            <nav>
+
+                <a asp-controller="Admin"
+                   asp-action="Dashboard">
+
+                    <i data-lucide="layout-dashboard"></i>
+
+                    Dashboard
+
+                </a>
+
+                <a asp-controller="Admin"
+                   asp-action="Properties">
+
+                    <i data-lucide="building-2"></i>
+
+                    Properties
+
+                </a>
+
+                <a asp-controller="Admin"
+                   asp-action="Users">
+
+                    <i data-lucide="users"></i>
+
+                    Users
+
+                </a>
+
+                <a asp-controller="Admin"
+                   asp-action="Verification">
+
+                    <i data-lucide="badge-check"></i>
+
+                    Verification
+
+                </a>
+
+                <a asp-controller="Admin"
+                   asp-action="Messages">
+
+                    <i data-lucide="mail"></i>
+
+                    Messages
+
+                </a>
+
+                <a asp-controller="Admin"
+                   asp-action="Statistics">
+
+                    <i data-lucide="bar-chart-3"></i>
+
+                    Statistics
+
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+
+                <a asp-controller="Home"
+                   asp-action="Index">
+
+                    <i data-lucide="arrow-left"></i>
+
+                    Back to Website
+
+                </a>
+
+            </div>
+
+        </aside>
+
+        <main class="admin-content">
+
+            <header class="admin-topbar">
+
+                <div class="topbar-left">
+
+                    <h2>@ViewData["Title"]</h2>
+
+                    <p>Welcome back, Administrator.</p>
+
+                </div>
+
+                <div class="topbar-right">
+
+                    <div class="notification-wrapper">
+
+                        <button class="notification-btn">
+
+                            <i data-lucide="bell"></i>
+
+                        </button>
+
+                        @await Component.InvokeAsync("AdminNotifications")
+
+                    </div>
+
+                    <div class="admin-profile">
+
+                        <div class="profile-avatar">
+
+                            A
+
+                        </div>
+
+                        <div>
+
+                            <strong>Administrator</strong>
+
+                            <small>Nestora Admin</small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+            @RenderBody()
+
+        </main>
+
+    </div>
+
+    <script>
+
+        lucide.createIcons();
+
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

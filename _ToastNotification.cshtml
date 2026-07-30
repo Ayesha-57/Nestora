@@ -1,0 +1,23 @@
+﻿@if (TempData["Success"] != null)
+{
+    <div class="toast success-toast">
+
+        <i data-lucide="circle-check-big"></i>
+
+        <span>@TempData["Success"]</span>
+
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="toast error-toast">
+
+        <i data-lucide="circle-x"></i>
+
+        <span>@TempData["Error"]</span>
+
+    </div>
+
+}
+

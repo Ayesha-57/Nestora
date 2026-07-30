@@ -1,0 +1,267 @@
+﻿@using Nestora.Models
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<ApplicationUser> UserManager
+
+@{
+    ApplicationUser? currentUser = null;
+
+    if (User.Identity != null && User.Identity.IsAuthenticated)
+    {
+        currentUser = await UserManager.GetUserAsync(User);
+    }
+}
+<nav class="navbar navbar-expand-lg custom-navbar">
+
+    <div class="container">
+
+        <!-- Logo -->
+
+        <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+
+            <div class="logo-box">
+
+                <img asp-append-version="true"
+                     src="~/images/logo/nestora-logo.png"
+                     alt="Nestora Logo">
+
+            </div>
+
+            <span class="brand-name">
+
+                Nestora
+
+            </span>
+
+        </a>
+
+        <!-- Mobile Toggle -->
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse"
+             id="navbarNav">
+
+            <!-- Center Navigation -->
+
+            <ul class="navbar-nav mx-auto">
+
+                <li class="nav-item">
+
+                    <a class="nav-link active"
+                       asp-controller="Home"
+                       asp-action="Index">
+
+                        Home
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       asp-controller="Property"
+                       asp-action="Buy">
+
+                        Buy
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       asp-controller="Property"
+                       asp-action="Rent">
+
+                        Rent
+
+                    </a>
+
+                </li>
+                <li>
+                <a class="nav-link"
+                   asp-controller="Property"
+                   asp-action="ExploreMap">
+
+                    Explore Map
+
+                </a>
+                </li>
+                <li>
+                <a class="nav-link"
+                   asp-controller="Home"
+                   asp-action="About">
+
+                    About
+
+                </a>
+                </li>
+                <li>
+
+                <a class="nav-link"
+                   asp-controller="Home"
+                   asp-action="Contact">
+                    Contact
+                </a>
+                </li>
+            </ul>
+
+            <!-- Right Side -->
+
+            @if (currentUser != null)
+            {
+                <div class="user-dropdown">
+
+                        <button class="user-toggle" type="button">
+
+                            <div class="user-avatar">
+                                @(string.IsNullOrWhiteSpace(currentUser.FullName)
+                                                            ? "U"
+                                                            : currentUser.FullName.Substring(0, 1).ToUpper())
+                        </div>
+
+                            <div class="user-info">
+
+                                <span class="user-name">
+                                    @currentUser.FullName
+                                </span>
+
+                                <small>My Account</small>
+
+                            </div>
+
+                            <i data-lucide="chevron-down"></i>
+
+                        </button>
+
+                        <div class="user-menu">
+
+                            <div class="dropdown-header">
+
+                                <div class="dropdown-avatar">
+
+                                    @(string.IsNullOrWhiteSpace(currentUser.FullName)
+                                                                    ? "U"
+                                                                    : currentUser.FullName.Substring(0, 1).ToUpper())
+
+                            </div>
+
+                                <div>
+
+                                    <strong>@currentUser.FullName</strong>
+
+                                    <p>@currentUser.Email</p>
+
+                                </div>
+
+                            </div>
+
+                            <hr />
+
+                            <a asp-controller="Account"
+                               asp-action="Profile">
+
+                                <i data-lucide="user"></i>
+
+                                My Profile
+
+                            </a>
+
+                            
+
+                    @if (User.IsInRole("Owner"))
+                        {
+                            <a asp-controller="Owner"
+                               asp-action="Dashboard">
+
+                                <i data-lucide="layout-dashboard"></i>
+
+                                Owner Dashboard
+
+                            </a>
+                        }
+
+                            <a asp-controller="Favorite"
+                               asp-action="Index">
+
+                                <i data-lucide="heart"></i>
+
+                                Favorites
+
+                            </a>
+
+                            <hr />
+
+                            <form asp-controller="Account"
+                                  asp-action="Logout"
+                                  method="post">
+
+                                <button type="submit" class="logout-btn">
+
+                                    <i data-lucide="log-out"></i>
+
+                                    Logout
+
+                                </button>
+
+                            </form>
+
+                    @if (User.IsInRole("Admin"))
+                        {
+                            <hr />
+
+                            <a asp-controller="Admin"
+                               asp-action="Dashboard">
+
+                                <i data-lucide="shield-check"></i>
+
+                                Administration
+
+                            </a>
+                        }
+                        </div>
+
+                </div>
+            }
+            else
+            {
+                <a asp-controller="Account"
+                   asp-action="Login"
+                   class="login-btn">
+
+                    Login
+
+                </a>
+
+                <a asp-controller="Account"
+                   asp-action="Register"
+                   class="register-btn">
+
+                    Register
+
+                </a>
+            }
+
+
+                <a asp-controller="Property"
+                   asp-action="ListProperty"
+                   class="list-btn">
+
+                    List Property
+
+                </a>
+
+            </div>
+
+        </div>
+</nav>
+
