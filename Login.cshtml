@@ -1,0 +1,89 @@
+﻿@model Nestora.ViewModels.LoginViewModel
+
+@{
+    Layout = null;
+    ViewData["Title"] = "Login";
+}
+
+<link rel="stylesheet"
+      href="~/css/auth.css"
+      asp-append-version="true" />
+
+<div class="auth-page">
+
+    <div class="auth-card">
+
+        <div class="auth-left">
+
+            <img src="~/images/logo/nestora-logo.png" alt="Nestora" />
+
+            <h1>Welcome Back</h1>
+
+            <p>
+                Sign in to continue exploring premium properties across Pakistan.
+            </p>
+
+        </div>
+
+        <div class="auth-right">
+
+            <h2>Login</h2>
+
+            <p class="subtitle">
+                Enter your account details below.
+            </p>
+
+            <form asp-action="Login" method="post">
+
+                <div asp-validation-summary="All" class="text-danger"></div>
+
+                <input asp-for="Email"
+                       class="form-control"
+                       placeholder="Email Address" />
+
+                <input asp-for="Password"
+                       type="password"
+                       class="form-control"
+                       placeholder="Password" />
+
+                <div class="remember-me">
+
+                    <input asp-for="RememberMe" />
+
+                    <label asp-for="RememberMe">
+                        Remember Me
+                    </label>
+
+                </div>
+
+                <button type="submit" class="auth-btn">
+
+                    Login
+
+                </button>
+
+            </form>
+
+            <p class="bottom-link">
+
+                Don't have an account?
+
+                <a asp-action="Register">
+
+                    Register
+
+                </a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+}

@@ -1,0 +1,128 @@
+﻿@model Nestora.Models.ApplicationUser
+
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<link rel="stylesheet"
+      href="~/css/profile.css"
+      asp-append-version="true" />
+
+<div class="profile-page">
+
+    <div class="container">
+
+        <h1 class="page-title">My Profile</h1>
+
+        <div class="profile-card">
+
+            <!-- LEFT PANEL -->
+
+            <div class="profile-left">
+
+                <div class="profile-avatar">
+
+                    @if (!string.IsNullOrEmpty(Model.ProfileImage) &&
+                                        Model.ProfileImage != "/images/users/default-user.png")
+                    {
+                        <img src="@Model.ProfileImage"
+                             class="profile-image" />
+                    }
+                    else
+                    {
+                        <div class="profile-avatar">
+
+                            @(Model.FullName.Substring(0, 1).ToUpper())
+
+                        </div>
+                    }
+
+                </div>
+
+                <h2>@Model.FullName</h2>
+
+                <p>@Model.Email</p>
+
+                <span class="joined">
+
+                    Joined @Model.JoinedOn.ToString("MMMM yyyy")
+
+                </span>
+
+            </div>
+
+            <!-- RIGHT PANEL -->
+
+            <div class="profile-right">
+
+                <h2>Account Information</h2>
+
+                <div class="info-row">
+
+                    <span>Full Name</span>
+
+                    <strong>@Model.FullName</strong>
+
+                </div>
+
+                <div class="info-row">
+
+                    <span>Email</span>
+
+                    <strong>@Model.Email</strong>
+
+                </div>
+
+                <div class="info-row">
+
+                    <span>Phone</span>
+
+                    <strong>
+
+                        @(string.IsNullOrWhiteSpace(Model.PhoneNumber)
+                                                ? "Not Added"
+                                                : Model.PhoneNumber)
+
+                    </strong>
+
+                </div>
+
+                <div class="info-row">
+
+                    <span>City</span>
+
+                    <strong>
+
+                        @(string.IsNullOrWhiteSpace(Model.City)
+                                                ? "Not Added"
+                                                : Model.City)
+
+                    </strong>
+
+                </div>
+
+                <div class="buttons">
+
+                    <a asp-action="EditProfile"
+                       class="gold-btn">
+
+                        Edit Profile
+
+                    </a>
+
+                    <a class="outline-btn">
+
+                        Change Password
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
