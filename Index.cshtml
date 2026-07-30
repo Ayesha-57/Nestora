@@ -1,0 +1,264 @@
+﻿@model List<Nestora.Models.Property>
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <video autoplay muted loop playsinline class="hero-video">
+        <source src="~/videos/hero.mp4" type="video/mp4" />
+    </video>
+
+    <div class="hero-overlay"></div>
+
+    <div class="container">
+
+        <div class="hero-content">
+
+            <span class="hero-tag">
+                Trusted Property Marketplace
+            </span>
+
+            <h1>
+                Find Your Next Home <br />
+                With Confidence
+            </h1>
+
+            <p>
+                Buy, sell and rent verified properties with complete confidence.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= SEARCH ================= -->
+
+<div class="container">
+
+    <div class="search-card">
+
+        <form asp-controller="Property"
+              asp-action="Search"
+              method="get">
+
+            <div class="search-grid">
+
+                <!-- Location -->
+
+                <div class="input-group-custom">
+
+                    <label>Location</label>
+
+                    <input type="text"
+                           name="City"
+                           placeholder="City or Area" />
+
+                </div>
+
+                <!-- Property Type -->
+
+                <div class="input-group-custom">
+
+                    <label>Property Type</label>
+
+                    <select name="PropertyType">
+
+                        <option value="">Any</option>
+
+                        <option value="House">House</option>
+
+                        <option value="Apartment">Apartment</option>
+
+                        <option value="Commercial">Commercial</option>
+
+                        <option value="Land">Land</option>
+
+                    </select>
+
+                </div>
+
+                <!-- Purpose -->
+
+                <div class="input-group-custom">
+
+                    <label>Purpose</label>
+
+                    <select name="Purpose">
+
+                        <option value="">Any</option>
+
+                        <option value="Sale">Sale</option>
+
+                        <option value="Rent">Rent</option>
+
+                    </select>
+
+                </div>
+
+                <!-- Maximum Price -->
+
+                <div class="input-group-custom">
+
+                    <label>Maximum Price</label>
+
+                    <input type="number"
+                           name="MaxPrice"
+                           placeholder="e.g. 25000000" />
+
+                </div>
+
+            </div>
+
+            <button type="submit" class="search-btn">
+
+                Search Properties
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+<!-- ================= STATS ================= -->
+
+<div class="container">
+
+    <div class="hero-stats">
+
+        <div class="stat">
+            <h3>5000+</h3>
+            <span>Properties</span>
+        </div>
+
+        <div class="stat">
+            <h3>2500+</h3>
+            <span>Happy Clients</span>
+        </div>
+
+        <div class="stat">
+            <h3>1200+</h3>
+            <span>Verified Owners</span>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= FEATURED ================= -->
+
+<section class="featured-properties">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span>Featured Listings</span>
+
+            <h2>Explore Our Premium Properties</h2>
+
+            <p>
+                Handpicked verified properties available for buying and renting.
+            </p>
+
+        </div>
+
+        <div class="property-grid">
+
+            @foreach (var property in Model)
+            {
+                <div class="property-card">
+
+                    <div class="property-image">
+
+                        <img src="@property.ImageUrl"
+                             alt="@property.Title" />
+
+                        <span class="property-badge">
+                            @property.Purpose
+                        </span>
+
+                    </div>
+
+                    <div class="property-info">
+
+                        <h3>@property.Title</h3>
+
+                        <p class="property-location">
+
+                            <i data-lucide="map-pin"></i>
+
+                            @property.City
+
+                        </p>
+
+                        <h2 class="property-price">
+
+                            PKR @property.Price.ToString("N0")
+
+                        </h2>
+
+                        <div class="property-features">
+
+                            <span>
+
+                                <i data-lucide="bed-double"></i>
+
+                                @property.Bedrooms Beds
+
+                            </span>
+
+                            <span>
+
+                                <i data-lucide="bath"></i>
+
+                                @property.Bathrooms Baths
+
+                            </span>
+
+                            <span>
+
+                                <i data-lucide="ruler"></i>
+
+                                @property.Area Marla
+
+                            </span>
+
+                        </div>
+
+                        <a asp-controller="Property"
+                           asp-action="Details"
+                           asp-route-id="@property.Id"
+                           class="details-btn">
+
+                            View Details
+
+                        </a>
+
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</section>
+
+@section Scripts {
+
+    <script>
+
+        lucide.createIcons();
+
+    </script>
+
+}
