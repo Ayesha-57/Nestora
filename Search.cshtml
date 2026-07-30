@@ -1,0 +1,361 @@
+﻿@model List<Nestora.Models.Property>
+
+@{
+    ViewData["Title"] = "Search Results";
+}
+
+<link rel="stylesheet" href="~/css/search.css" asp-append-version="true" />
+
+<div class="search-page">
+
+    <div class="container">
+
+        <div class="search-header">
+
+            <div>
+
+                <h1>Search Results</h1>
+
+                <p>@Model.Count Properties Found</p>
+
+            </div>
+
+            <form method="get" id="sortForm">
+
+                <input type="hidden"
+                       name="City"
+                       value="@Context.Request.Query["City"]" />
+
+                <input type="hidden"
+                       name="Purpose"
+                       value="@Context.Request.Query["Purpose"]" />
+
+                <input type="hidden"
+                       name="PropertyType"
+                       value="@Context.Request.Query["PropertyType"]" />
+
+                <input type="hidden"
+                       name="MaxPrice"
+                       value="@Context.Request.Query["MaxPrice"]" />
+
+                <select name="SortBy"
+                        onchange="document.getElementById('sortForm').submit()">
+
+                    <option value="">Newest</option>
+
+                    <option value="price-low">
+
+                        Price Low → High
+
+                    </option>
+
+                    <option value="price-high">
+
+                        Price High → Low
+
+                    </option>
+
+                    <option value="bedrooms">
+
+                        Most Bedrooms
+
+                    </option>
+
+                    <option value="oldest">
+
+                        Oldest
+
+                    </option>
+
+                </select>
+
+            </form>
+
+        </div>
+
+        <div class="search-layout">
+
+            <!-- ================= FILTER SIDEBAR ================= -->
+
+            <aside class="filter-sidebar">
+
+                <h3>Filters</h3>
+
+                <form method="get" asp-action="Search">
+
+                    <div class="filter-group">
+
+                        <label>City</label>
+
+                        <input type="text"
+                               name="City"
+                               value="@Context.Request.Query["City"]"
+                               placeholder="Enter City" />
+
+                    </div>
+
+                    <div class="filter-group">
+
+                        <label>Purpose</label>
+
+                        <select name="Purpose">
+
+                            <option value="">Any</option>
+
+                            <option value="Sale"
+                                    selected="@(Context.Request.Query["Purpose"] == "Sale")">
+
+                                Sale
+
+                            </option>
+
+                            <option value="Rent"
+                                    selected="@(Context.Request.Query["Purpose"] == "Rent")">
+
+                                Rent
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="filter-group">
+
+                        <label>Property Type</label>
+
+                        <select name="PropertyType">
+
+                            <option value="">Any</option>
+
+                            <option value="House"
+                                    selected="@(Context.Request.Query["PropertyType"] == "House")">
+
+                                House
+
+                            </option>
+
+                            <option value="Apartment"
+                                    selected="@(Context.Request.Query["PropertyType"] == "Apartment")">
+
+                                Apartment
+
+                            </option>
+
+                            <option value="Commercial"
+                                    selected="@(Context.Request.Query["PropertyType"] == "Commercial")">
+
+                                Commercial
+
+                            </option>
+
+                            <option value="Land"
+                                    selected="@(Context.Request.Query["PropertyType"] == "Land")">
+
+                                Land
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="filter-group">
+
+                        <label>Maximum Price</label>
+
+                        <input type="number"
+                               name="MaxPrice"
+                               value="@Context.Request.Query["MaxPrice"]"
+                               placeholder="Maximum Price" />
+
+                    </div>
+
+                    <button class="search-btn">
+
+                        Apply Filters
+
+                    </button>
+
+                </form>
+
+            </aside>
+
+            <!-- ================= RESULTS ================= -->
+
+            <div class="results-section">
+
+                <div class="results-bar">
+
+                    <div>
+
+                        <strong>@Model.Count</strong> Properties Found
+
+                    </div>
+
+                    <div>
+
+                        Updated Today
+
+                    </div>
+
+                </div>
+
+                <section class="results-grid">
+
+                    @if (!Model.Any())
+                    {
+                        <div class="no-results">
+
+                            <i data-lucide="search-x"></i>
+
+                            <h2>No Properties Found</h2>
+
+                            <p>Try another city or increase your budget.</p>
+
+                            <a asp-controller="Home"
+                               asp-action="Index"
+                               class="details-btn">
+
+                                Back Home
+
+                            </a>
+
+                        </div>
+                    }
+
+                    @foreach (var property in Model)
+                    {
+                        <div class="property-card">
+
+                            <div class="property-image">
+
+                                <img src="@property.ImageUrl"
+                                     alt="@property.Title" />
+
+                                <span class="property-badge">
+
+                                    @property.Purpose
+
+                                </span>
+
+                                @if (property.IsVerified)
+                                {
+                                    <span class="verified-ribbon">
+
+                                        Verified
+
+                                    </span>
+                                }
+
+                            </div>
+
+                            <div class="property-info">
+
+                                <div class="card-top">
+
+                                    <span class="verified">
+
+                                        <i data-lucide="badge-check"></i>
+
+                                        Verified
+
+                                    </span>
+
+                                    <form asp-controller="Favorite"
+                                          asp-action="Toggle"
+                                          method="post"
+                                          class="favorite-form">
+
+                                        <input type="hidden"
+                                               name="propertyId"
+                                               value="@property.Id" />
+
+                                        <button type="submit"
+                                                class="favorite-btn">
+
+                                            <i data-lucide="heart"></i>
+
+                                        </button>
+
+                                    </form>
+                                </div>
+
+                                <h3>@property.Title</h3>
+
+                                <p class="property-location">
+
+                                    <i data-lucide="map-pin"></i>
+
+                                    @property.City
+
+                                </p>
+
+                                <h2 class="property-price">
+
+                                    PKR @property.Price.ToString("N0")
+
+                                </h2>
+
+                                <div class="property-features">
+
+                                    <span>
+
+                                        <i data-lucide="bed-double"></i>
+
+                                        @property.Bedrooms Beds
+
+                                    </span>
+
+                                    <span>
+
+                                        <i data-lucide="bath"></i>
+
+                                        @property.Bathrooms Baths
+
+                                    </span>
+
+                                    <span>
+
+                                        <i data-lucide="ruler"></i>
+
+                                        @property.Area Marla
+
+                                    </span>
+
+                                </div>
+
+                                <a asp-controller="Property"
+                                   asp-action="Details"
+                                   asp-route-id="@property.Id"
+                                   class="details-btn">
+
+                                    View Details
+
+                                </a>
+
+                            </div>
+
+                        </div>
+                    }
+
+                </section>
+
+            </div>
+
+        </div>
+            
+
+        </div>
+
+    </div>
+
+@section Scripts {
+
+    <script>
+
+        lucide.createIcons();
+
+    </script>
+
+}

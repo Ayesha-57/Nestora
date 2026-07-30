@@ -1,0 +1,397 @@
+﻿@model Nestora.Models.Property
+
+@{
+    ViewData["Title"] = Model.Title;
+
+    var images = Model.Images.OrderBy(x => x.DisplayOrder).ToList();
+
+    if (!images.Any() && !string.IsNullOrEmpty(Model.ImageUrl))
+    {
+        images.Add(new Nestora.Models.PropertyImage
+        {
+            ImageUrl = Model.ImageUrl
+        });
+    }
+}
+
+<link rel="stylesheet"
+      href="~/css/property-details.css"
+      asp-append-version="true" />
+
+<div class="property-page">
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success success-message">
+            @TempData["Success"]
+        </div>
+    }
+
+    <div class="container">
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb-area">
+            <a href="/">Home</a>
+            <span>/</span>
+            @if (Model.Purpose == "Rent")
+            {
+                <a asp-controller="Property" asp-action="Rent">Properties</a>
+            }
+            else
+            {
+                <a asp-controller="Property" asp-action="Buy">Properties</a>
+            }
+            <span>/</span>
+            <span class="current">@Model.Title</span>
+        </div>
+
+        <!-- Gallery -->
+        <div class="gallery">
+            <div class="gallery-main" id="galleryMain">
+                <div class="gallery-top">
+                    <div class="image-counter">
+                        <span id="currentImageNum">1</span> / <span id="totalImageNum">@images.Count</span>
+                    </div>
+                    <button class="icon-btn" onclick="openFullScreen()" title="Full Screen">
+                        <i data-lucide="maximize"></i>
+                    </button>
+                </div>
+
+                <img id="mainImage" src="@images.First().ImageUrl" alt="@Model.Title" />
+
+                <button class="gallery-arrow left" onclick="previousImage()">
+                    <i data-lucide="chevron-left"></i>
+                </button>
+
+                <button class="gallery-arrow right" onclick="nextImage()">
+                    <i data-lucide="chevron-right"></i>
+                </button>
+            </div>
+
+            <div class="gallery-thumbs">
+                @for (int i = 0; i < images.Count; i++)
+                {
+                    <img src="@images[i].ImageUrl"
+                         class="thumb @(i == 0 ? "active" : "")"
+                         onclick="changeImage(@i)"
+                         data-index="@i"
+                         alt="Thumbnail @i" />
+                }
+            </div>
+        </div>
+
+        <!-- Details Layout -->
+        <div class="details-layout">
+
+            <!-- LEFT COLUMN -->
+            <div class="left-column">
+
+                <!-- PROPERTY HEADER -->
+                <div class="property-header">
+                    <div>
+                        <span class="verified-badge">✓ Verified Property</span>
+                        <h1>@Model.Title</h1>
+                        <p class="location">
+                            <i data-lucide="map-pin"></i>
+                            @Model.Address
+                        </p>
+                    </div>
+
+                    <div class="price-side">
+                        <h2>PKR @Model.Price.ToString("N0")</h2>
+                        <span class="sale-badge">@Model.Purpose</span>
+                    </div>
+                </div>
+
+                <!-- STATS -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i data-lucide="bed-double"></i>
+                        <h3>@Model.Bedrooms</h3>
+                        <span>Bedrooms</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <i data-lucide="bath"></i>
+                        <h3>@Model.Bathrooms</h3>
+                        <span>Bathrooms</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <i data-lucide="ruler"></i>
+                        <h3>@Model.Area</h3>
+                        <span>Marla</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <i data-lucide="building-2"></i>
+                        <h3>@Model.PropertyType</h3>
+                        <span>Property Type</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <i data-lucide="tag"></i>
+                        <h3>@Model.Purpose</h3>
+                        <span>Purpose</span>
+                    </div>
+                </div>
+
+                <!-- ABOUT PROPERTY -->
+                <div class="premium-card">
+                    <h2>About Property</h2>
+                    <p style="margin-top: 15px; line-height: 1.6; color: #444;">@Model.Description</p>
+                </div>
+
+                <!-- AMENITIES -->
+                <div class="premium-card">
+                    <h2>Features & Amenities</h2>
+                    <div class="amenities-grid">
+                        @if (Model.Parking)
+                        {
+                            <div class="amenity"><i data-lucide="car-front"></i><span>Parking</span></div>
+                        }
+                        @if (Model.Security)
+                        {
+                            <div class="amenity"><i data-lucide="shield-check"></i><span>Security</span></div>
+                        }
+                        @if (Model.Furnished)
+                        {
+                            <div class="amenity"><i data-lucide="sofa"></i><span>Furnished</span></div>
+                        }
+                        @if (Model.Electricity)
+                        {
+                            <div class="amenity"><i data-lucide="zap"></i><span>Electricity</span></div>
+                        }
+                        @if (Model.Gas)
+                        {
+                            <div class="amenity"><i data-lucide="flame"></i><span>Gas</span></div>
+                        }
+                        @if (Model.Water)
+                        {
+                            <div class="amenity"><i data-lucide="droplets"></i><span>Water</span></div>
+                        }
+                    </div>
+                </div>
+
+                <!-- NEARBY PLACES -->
+                <div class="premium-card">
+                    <h2>Nearby Places</h2>
+                    <div class="nearby-grid">
+                        <div class="nearby-item">
+                            <i data-lucide="school"></i>
+                            <div><strong>Schools</strong><span>1.2 km</span></div>
+                        </div>
+                        <div class="nearby-item">
+                            <i data-lucide="hospital"></i>
+                            <div><strong>Hospitals</strong><span>1.8 km</span></div>
+                        </div>
+                        <div class="nearby-item">
+                            <i data-lucide="shopping-bag"></i>
+                            <div><strong>Shopping Mall</strong><span>2.3 km</span></div>
+                        </div>
+                        <div class="nearby-item">
+                            <i data-lucide="trees"></i>
+                            <div><strong>Parks</strong><span>1.5 km</span></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RIGHT COLUMN -->
+            <div class="right-column">
+
+                <!-- ACTION BUTTONS (Save, Share, Print) -->
+                <div class="details-card action-card-top">
+                    <form asp-controller="Favorite" asp-action="Toggle" method="post" style="display:inline; flex:1;">
+                        <input type="hidden" name="propertyId" value="@Model.Id" />
+                            <button class="action-pill-btn @(ViewBag.IsFavorite ? "favorite-active" : "")"
+                                    type="submit"
+                                    style="width:100%;">
+
+                                <i data-lucide="heart"></i>
+
+                                @(ViewBag.IsFavorite ? "Saved" : "Save")
+
+                            </button>
+                        
+                    </form>
+
+                    <button class="action-pill-btn" type="button" onclick="shareProperty()">
+                        <i data-lucide="share-2"></i> Share
+                    </button>
+
+                    <button class="action-pill-btn" type="button" onclick="window.print()">
+                        <i data-lucide="printer"></i> Print
+                    </button>
+                </div>
+
+                <!-- OWNER INFORMATION -->
+                <div class="details-card">
+                    <h2>Owner Information</h2>
+                    <div class="owner-card">
+                        <div class="owner-avatar">
+                            @(string.IsNullOrEmpty(Model.OwnerName) ? "A" : Model.OwnerName.Substring(0, 1))
+                        </div>
+                        <h3>@Model.OwnerName <i data-lucide="check-circle-2" class="verified-icon"></i></h3>
+                        <p>Verified Owner</p>
+
+                        <span class="phone-text"><i data-lucide="phone"></i> @Model.OwnerPhone</span>
+                        <span class="email-text"><i data-lucide="mail"></i> @Model.OwnerEmail</span>
+
+                        <div class="owner-buttons">
+                            <a href="tel:@Model.OwnerPhone" class="gold-btn">
+                                <i data-lucide="phone-call"></i> Call Now
+                            </a>
+                            <a href="https://wa.me/92@(Model.OwnerPhone.StartsWith("0") ? Model.OwnerPhone.Substring(1) : Model.OwnerPhone)"
+                               target="_blank"
+                               class="whatsapp-btn">
+                                <i data-lucide="message-circle"></i> WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LOCATION MAP -->
+                <div class="details-card">
+                    <h2>Location</h2>
+                    <p class="location-sub"><i data-lucide="map-pin"></i> @Model.Address</p>
+                    <div class="map-container">
+                        <iframe src="https://maps.google.com/maps?q=@Uri.EscapeDataString(Model.Address)&z=15&output=embed" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+
+                <!-- CONTACT OWNER / MESSAGES FORM -->
+                <div class="details-card">
+                    <h2>Contact Owner</h2>
+                    <form asp-controller="Property" asp-action="SendMessage" method="post" class="contact-owner-form">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="PropertyId" value="@Model.Id" />
+                        <div class="form-group" style="margin-bottom: 12px;">
+                            <input type="text" name="SenderName" placeholder="Your Name" required class="form-control" style="width:100%; padding:12px; border-radius:10px; border:1px solid #ddd;" />
+                        </div>
+                        <div class="form-group" style="margin-bottom: 12px;">
+                            <input type="email" name="SenderEmail" placeholder="Your Email" required class="form-control" style="width:100%; padding:12px; border-radius:10px; border:1px solid #ddd;" />
+                        </div>
+                        <div class="form-group" style="margin-bottom:12px;">
+                            <input type="text"
+                                   name="Subject"
+                                   value="Inquiry about @Model.Title"
+                                   class="form-control"
+                                   placeholder="Subject"
+                                   required
+                                   style="width:100%; padding:12px; border-radius:10px; border:1px solid #ddd;" />
+                        </div>
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <textarea name="Message" rows="3" placeholder="Hello, I am interested in this property..." required class="form-control" style="width:100%; padding:12px; border-radius:10px; border:1px solid #ddd;"></textarea>
+                        </div>
+                        <button type="submit" class="gold-btn" style="width:100%;">Send Message</button>
+                    </form>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<section class="similar-section">
+    <div class="container">
+        <h2 style="margin-bottom: 20px; font-size: 1.5rem;">Similar Properties</h2>
+
+        @{
+            var similar = ViewBag.SimilarProperties as List<Nestora.Models.Property>;
+        }
+
+        <div class="similar-grid">
+            @if (similar != null && similar.Any())
+            {
+                foreach (var item in similar)
+                {
+                    <a asp-action="Details"
+                       asp-route-id="@item.Id"
+                       class="similar-card">
+                        <img src="@item.ImageUrl" alt="@item.Title" />
+                        <div class="similar-content">
+                            <h4>@item.Title</h4>
+                            <p style="color: #666; font-size: 0.9rem; margin: 5px 0;">@item.City</p>
+                            <strong style="color: #D4AF37;">PKR @item.Price.ToString("N0")</strong>
+                        </div>
+                    </a>
+                }
+            }
+            else
+            {
+                <p style="color: #666;">No similar properties found at the moment.</p>
+            }
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        const images = @Json.Serialize(images.Select(x => x.ImageUrl));
+        let currentIndex = 0;
+
+        function updateGallery() {
+            if (images.length === 0) return;
+            document.getElementById('mainImage').src = images[currentIndex];
+            document.getElementById('currentImageNum').innerText = currentIndex + 1;
+
+            document.querySelectorAll('.gallery-thumbs .thumb').forEach((thumb, idx) => {
+                if (idx === currentIndex) {
+                    thumb.classList.add('active');
+                } else {
+                    thumb.classList.remove('active');
+                }
+            });
+        }
+
+        function nextImage() {
+            if (images.length === 0) return;
+            currentIndex = (currentIndex + 1) % images.length;
+            updateGallery();
+        }
+
+        function previousImage() {
+            if (images.length === 0) return;
+            currentIndex = (currentIndex - 1 + images.length) % images.length;
+            updateGallery();
+        }
+
+        function changeImage(index) {
+            currentIndex = index;
+            updateGallery();
+        }
+
+        function openFullScreen() {
+            const elem = document.getElementById('galleryMain');
+            if (elem.requestFullscreen) {
+                elem.requestFullscreen();
+            } else if (elem.webkitRequestFullscreen) {
+                elem.webkitRequestFullscreen();
+            } else if (elem.msRequestFullscreen) {
+                elem.msRequestFullscreen();
+            }
+        }
+
+        function shareProperty() {
+            if (navigator.share) {
+                navigator.share({
+                    title: document.title,
+                    url: window.location.href
+                }).catch(console.error);
+            } else {
+                navigator.clipboard.writeText(window.location.href);
+                alert("Property link copied to clipboard!");
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        });
+    </script>
+}

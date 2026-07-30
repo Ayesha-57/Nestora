@@ -1,0 +1,220 @@
+﻿@model Nestora.Models.Property
+
+@{
+    ViewData["Title"] = "List Property";
+}
+
+<link rel="stylesheet"
+      href="~/css/listproperty.css"
+      asp-append-version="true" />
+
+<div class="list-page">
+
+    <div class="container">
+
+        <div class="form-header">
+
+            <h1>List Your Property</h1>
+
+            <p>
+
+                Reach thousands of buyers and renters across Pakistan.
+
+            </p>
+
+        </div>
+
+        <div class="property-form">
+
+            <form asp-action="ListProperty"
+                  method="post"
+                  enctype="multipart/form-data">
+                <div asp-validation-summary="All" class="text-danger"></div>
+
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label>Property Title</label>
+
+                        <input asp-for="Title"
+                               class="form-control"
+                               placeholder="Luxury Villa in DHA Lahore" />
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Property Type</label>
+
+                        <select asp-for="PropertyType"
+                                class="form-control">
+
+                            <option>House</option>
+                            <option>Apartment</option>
+                            <option>Commercial</option>
+                            <option>Land</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Purpose</label>
+
+                        <select asp-for="Purpose"
+                                class="form-control">
+
+                            <option>Sale</option>
+                            <option>Rent</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>City</label>
+
+                        <input asp-for="City"
+                               class="form-control"
+                               placeholder="Lahore" />
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Price (PKR)</label>
+
+                        <input asp-for="Price"
+                               class="form-control" />
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Area (Marla)</label>
+
+                        <input asp-for="Area"
+                               class="form-control" />
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Bedrooms</label>
+
+                        <input asp-for="Bedrooms"
+                               class="form-control" />
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Bathrooms</label>
+
+                        <input asp-for="Bathrooms"
+                               class="form-control" />
+
+                    </div>
+
+                    <div class="form-group full-width">
+
+                        <label>Property Address</label>
+
+                        <input asp-for="Address"
+                               class="form-control"
+                               placeholder="Complete Address" />
+
+                    </div>
+
+                    <div class="form-group full-width">
+
+                        <label>Description</label>
+
+                        <textarea asp-for="Description"
+                                  rows="6"
+                                  class="form-control"
+                                  placeholder="Describe your property..."></textarea>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Owner Name</label>
+
+                        <input asp-for="OwnerName"
+                               class="form-control" />
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Phone</label>
+
+                        <input asp-for="OwnerPhone"
+                               class="form-control" />
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Email</label>
+
+                        <input asp-for="OwnerEmail"
+                               class="form-control" />
+
+                    </div>
+
+                    <!-- IMAGE UPLOAD -->
+
+                    <div class="form-group">
+
+                        <label>Property Image</label>
+
+                        <input asp-for="ImageFiles"
+                               type="file"
+                               class="form-control"
+                               multiple
+                               accept="image/*" />
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Latitude</label>
+
+                        <input asp-for="Latitude"
+                               class="form-control" />
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Longitude</label>
+
+                        <input asp-for="Longitude"
+                               class="form-control" />
+
+                    </div>
+
+                    <div class="form-group full-width">
+
+                        <button type="submit"
+                                class="submit-btn">
+                                
+
+                            List Property
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+        </div>

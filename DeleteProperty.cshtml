@@ -1,0 +1,69 @@
+﻿
+@model Nestora.Models.Property
+@{
+    ViewData["Title"] = "Delete Property";
+}
+
+<link rel="stylesheet" href="~/css/delete-property.css" asp-append-version="true" />
+<div class="delete-container">
+
+    <div class="delete-card">
+
+        <img src="@Model.ImageUrl" />
+
+        <h2>Delete Property?</h2>
+
+        <h3>@Model.Title</h3>
+
+        <h4>PKR @Model.Price.ToString("N0")</h4>
+
+        <p>
+
+            <i data-lucide="map-pin"></i>
+
+            @Model.City
+
+        </p>
+
+        <div class="property-meta">
+
+            <span>@Model.Purpose</span>
+
+            <span>@Model.Status</span>
+
+        </div>
+
+        <div class="warning-box">
+
+            <i data-lucide="triangle-alert"></i>
+
+            This action cannot be undone. All property images and gallery files will also be permanently removed.
+
+        </div>
+
+        <form asp-action="DeletePropertyConfirmed"
+              method="post">
+
+            <input type="hidden"
+                   name="id"
+                   value="@Model.Id" />
+
+            <button class="delete-btn"
+                    onclick="this.disabled=true;this.form.submit();">
+
+                Delete Property
+
+            </button>
+
+            <a asp-action="MyProperties"
+               class="cancel-btn">
+
+                Cancel
+
+            </a>
+
+        </form>
+
+    </div>
+
+</div>

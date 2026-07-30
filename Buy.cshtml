@@ -1,0 +1,353 @@
+﻿@model List<Nestora.Models.Property>
+@{
+    ViewData["Title"] = "Buy Properties";
+    var favoriteIds = ViewBag.FavoriteIds as List<int> ?? new List<int>();
+}
+
+<link rel="stylesheet" href="~/css/buy.css" asp-append-version="true" />
+
+<!-- ================= HERO ================= -->
+
+<section class="buy-hero">
+
+    <div class="hero-overlay"></div>
+
+    <div class="container">
+
+        <div class="buy-hero-content">
+
+            <span class="hero-tag">
+                Premium Verified Properties
+            </span>
+
+            <h1>
+                Find Your Dream Home
+            </h1>
+
+            <p>
+                Browse verified homes available for sale across Pakistan.
+            </p>
+
+            <form method="get"
+                  asp-action="Buy"
+                  class="hero-search">
+
+                <input type="text"
+                       name="City"
+                       placeholder="Search by city..." />
+
+                <button>
+
+                    <i data-lucide="search"></i>
+
+                    Search
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= MAIN ================= -->
+
+<section class="buy-page">
+
+    <div class="container">
+
+        <div class="buy-layout">
+
+            <!-- FILTERS -->
+
+            <aside class="buy-sidebar">
+
+                <h2>Filters</h2>
+
+                <form method="get">
+
+                    <div class="filter-group">
+
+                        <label>City</label>
+
+                        <input type="text"
+                               name="City"
+                               value="@Context.Request.Query["City"]">
+
+                    </div>
+
+                    <div class="filter-group">
+
+                        <label>Property Type</label>
+
+                        <select name="PropertyType">
+
+                            <option value="">All</option>
+
+                            <option>House</option>
+
+                            <option>Apartment</option>
+
+                            <option>Commercial</option>
+
+                            <option>Land</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="filter-group">
+
+                        <label>Maximum Price</label>
+
+                        <input type="number"
+                               name="MaxPrice">
+
+                    </div>
+
+                    <button class="apply-btn">
+
+                        Apply Filters
+
+                    </button>
+
+                </form>
+
+            </aside>
+
+            <!-- RESULTS -->
+
+            <div class="buy-results">
+
+                <div class="results-top">
+
+                    <div>
+
+                        <h2>Properties For Sale</h2>
+
+                        <p><p>@Model.Count() Properties Found</p></p>
+
+                    </div>
+
+                    <select name="SortBy"
+                            onchange="location=this.value">
+
+                        <option>Newest</option>
+
+                        <option value="?SortBy=price-low">
+
+                            Price Low → High
+
+                        </option>
+
+                        <option value="?SortBy=price-high">
+
+                            Price High → Low
+
+                        </option>
+
+                    </select>
+
+                </div>
+                <div class="buy-stats">
+
+                    <div>
+
+                        <h2>@Model.Count()</h2>
+
+                        <span>Available Properties</span>
+
+                    </div>
+
+                    <div>
+
+                        <h2>98%</h2>
+
+                        <span>Verified Listings</span>
+
+                    </div>
+
+                    <div>
+
+                        <h2>24h</h2>
+
+                        <span>Average Response</span>
+
+                    </div>
+
+                </div>
+
+                <div class="property-grid">
+
+                    @foreach (var property in Model)
+                    {
+                        <div class="property-card">
+
+                            <div class="property-image">
+
+                                <img src="@property.ImageUrl"
+                                     alt="@property.Title" />
+
+                                <span class="property-purpose">
+                                    @property.Purpose
+                                </span>
+
+                                @if (property.IsVerified)
+                                {
+                                    <span class="verified-badge">
+
+                                        <i data-lucide="badge-check"></i>
+
+                                        Verified
+
+                                    </span>
+                                }
+
+                                <form asp-controller="Favorite"
+                                      asp-action="Toggle"
+                                      method="post"
+                                      class="favorite-form">
+
+                                    <input type="hidden"
+                                           name="propertyId"
+                                           value="@property.Id" />
+
+                                    <button type="submit"
+                                            class="favorite-btn">
+
+                                        @if (favoriteIds.Contains(property.Id))
+                                        {
+                                            <i data-lucide="heart" class="favorite-active"></i>
+                                        }
+                                        else
+                                        {
+                                            <i data-lucide="heart"></i>
+                                        }
+
+
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                            <div class="property-content">
+
+                                <div class="property-price">
+
+                                    PKR @property.Price.ToString("N0")
+
+                                </div>
+
+                                <h3>
+
+                                    @property.Title
+
+                                </h3>
+
+                                <p class="property-location">
+
+                                    <i data-lucide="map-pin"></i>
+
+                                    @property.City
+
+                                </p>
+
+                                <div class="property-features">
+
+                                    <span>
+
+                                        <i data-lucide="bed-double"></i>
+
+                                        @property.Bedrooms Beds
+
+                                    </span>
+
+                                    <span>
+
+                                        <i data-lucide="bath"></i>
+
+                                        @property.Bathrooms Baths
+
+                                    </span>
+
+                                    <span>
+
+                                        <i data-lucide="ruler"></i>
+
+                                        @property.Area Marla
+
+                                    </span>
+
+                                </div>
+
+                                <a asp-controller="Property"
+                                   asp-action="Details"
+                                   asp-route-id="@property.Id"
+                                   class="details-btn">
+
+                                    View Details
+
+                                </a>
+
+                            </div>
+
+                        </div>
+                    }
+
+                </div>
+                <!-- ================= PAGINATION ================= -->
+
+                <div class="pagination-wrapper">
+
+                    <button class="page-btn">
+
+                        <i data-lucide="chevron-left"></i>
+
+                    </button>
+
+                    <button class="page-btn active">
+
+                        1
+
+                    </button>
+
+                    <button class="page-btn">
+
+                        2
+
+                    </button>
+
+                    <button class="page-btn">
+
+                        3
+
+                    </button>
+
+                    <button class="page-btn">
+
+                        <i data-lucide="chevron-right"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+@section Scripts {
+
+    <script>
+
+        lucide.createIcons();
+
+    </script>
+
+}
