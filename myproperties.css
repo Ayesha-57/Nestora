@@ -1,0 +1,229 @@
+﻿.my-properties-page {
+    padding: 120px 0 70px;
+    background: #f8fafc;
+    min-height: 100vh;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 50px;
+    gap: 40px;
+}
+
+    .page-header div {
+        flex: 1;
+    }
+
+    .page-header h1 {
+        font-size: 52px;
+        font-weight: 700;
+        color: #15213b;
+        margin-bottom: 10px;
+        line-height: 1.1;
+    }
+
+    .page-header p {
+        font-size: 18px;
+        color: #6b7280;
+        margin: 0;
+    }
+
+    .page-header .gold-btn {
+        width: 240px;
+        height: 55px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 15px;
+        font-weight: 600;
+        flex-shrink: 0;
+    }
+
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.stat-box {
+    background: #fff;
+    border-radius: 20px;
+    padding: 35px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,.08);
+    transition: .3s;
+}
+
+    .stat-box:hover {
+        transform: translateY(-8px);
+    }
+
+    .stat-box h2 {
+        font-size: 42px;
+        color: #d4af37;
+        margin-bottom: 10px;
+    }
+    .stat-box span {
+        color: #666;
+        font-size: 17px;
+    }
+
+
+.properties-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(320px,1fr));
+    gap: 30px;
+}
+
+.property-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,.08);
+}
+
+    .property-card img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+    }
+
+.card-body {
+    padding: 22px;
+}
+
+.card-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+    flex: 1;
+    min-width: 120px;
+    white-space : nowrap;
+    align-items: center;
+}
+
+
+
+.property-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+    .property-header h3 {
+        font-size: 28px;
+        color: #15213b;
+        margin-bottom: 8px;
+    }
+
+    .property-header h2 {
+        color: #d4af37;
+        font-size: 38px;
+        font-weight: 700;
+    }
+
+.purpose-badge {
+    color: #fff;
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.sale {
+    background: #d4af37;
+}
+
+.rent {
+    background: #16a34a;
+}
+
+.property-location {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 18px 0;
+    color: #555;
+    font-size: 17px;
+}
+
+.property-features {
+    display: flex;
+    justify-content: space-between;
+    margin: 25px 0;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    padding: 18px 0;
+}
+
+    .property-features div {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+    }
+
+.property-status {
+    margin-bottom: 25px;
+}
+
+.property-actions {
+    display: flex;
+    gap: 15px;
+}
+
+    .property-actions a {
+        flex: 1;
+        padding: 14px;
+        border-radius: 12px;
+        text-decoration: none;
+        text-align: center;
+        font-weight: 600;
+        transition: .3s;
+    }
+
+.view-btn {
+    background: #d4af37;
+    color: white;
+}
+
+    .view-btn:hover {
+        background: #c39b19;
+        color: white;
+    }
+
+.edit-btn {
+    background: #15213b;
+    color: white;
+}
+
+    .edit-btn:hover {
+        background: #0e1629;
+        color: white;
+    }
+
+.delete-btn {
+    background: #dc2626;
+    color: white;
+}
+
+    .delete-btn:hover {
+        background: #b91c1c;
+        color: white;
+    }
+
+.property-actions i {
+    margin-right: 8px;
+}
+
+
+@media (max-width:768px) {
+
+    .properties-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,128 @@
+﻿.profile-page {
+    background: #f7f8fc;
+    min-height: 100vh;
+    padding: 120px 0 80px;
+}
+
+.page-title {
+    text-align: center;
+    color: #13213B;
+    margin-bottom: 40px;
+    font-size: 42px;
+    font-weight: 700;
+}
+
+.profile-card {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    background: #fff;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,.08);
+}
+
+.profile-left {
+    background: #13213B;
+    color: white;
+    padding: 50px 30px;
+    text-align: center;
+}
+
+.profile-avatar {
+    width: 120px;
+    height: 120px;
+    margin: auto;
+    border-radius: 50%;
+    background: #D4A91C;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 48px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.profile-left h2 {
+    margin-bottom: 10px;
+}
+
+.profile-left p {
+    opacity: .8;
+}
+
+.joined {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 8px 18px;
+    border-radius: 30px;
+    background: rgba(255,255,255,.12);
+}
+
+.profile-right {
+    padding: 50px;
+}
+
+    .profile-right h2 {
+        color: #13213B;
+        margin-bottom: 35px;
+    }
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 18px 0;
+    border-bottom: 1px solid #eee;
+}
+
+    .info-row span {
+        color: #777;
+    }
+
+    .info-row strong {
+        color: #13213B;
+    }
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 35px;
+    padding: 20px;
+}
+
+.button a {
+    flex: 1;
+}
+
+.gold-btn {
+   
+    padding: 14px 38px;
+    border: none;
+    border-radius: 12px;
+    background: #d6aa23;
+    color: white;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.gold-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(214,170,35,.3);
+}
+
+
+.profile-image {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #D4A91C;
+    margin-bottom: 25px;
+}
+
+
+@media (max-width:768px) {
+
+    .profile-layout {
+        grid-template-columns: 1fr;
+    }
+}
