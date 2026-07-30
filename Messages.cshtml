@@ -1,0 +1,99 @@
+﻿@model List<Nestora.Models.ContactMessages>
+
+@{
+    ViewData["Title"] = "Messages";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="page-header">
+
+    <div>
+
+        <h1>Messages</h1>
+
+        <p>Manage customer inquiries.</p>
+
+    </div>
+
+</div>
+
+@if (Model.Any())
+{
+    <table class="admin-table">
+
+        <thead>
+
+            <tr>
+
+                <th>Name</th>
+
+                <th>Subject</th>
+
+                <th>Email</th>
+
+                <th>Date</th>
+
+                <th>Status</th>
+
+                <th></th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+
+                    <td>@item.Name</td>
+
+                    <td>@item.Subject</td>
+
+                    <td>@item.Email</td>
+
+                    <td>@item.SentAt.ToString("dd MMM yyyy")</td>
+
+                    <td>
+
+                        @if (item.IsRead)
+                        {
+                            <span class="badge-success">Read</span>
+                        }
+                        else
+                        {
+                            <span class="badge-warning">Unread</span>
+                        }
+
+                    </td>
+
+                    <td>
+
+                        <a asp-action="MessageDetails"
+                           asp-route-id="@item.Id"
+                           class="view-btn">
+
+                            View
+
+                        </a>
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+}
+else
+{
+    <div class="empty-state">
+
+        <h2>No Messages</h2>
+
+        <p>There are no customer inquiries yet.</p>
+
+    </div>
+}

@@ -1,0 +1,177 @@
+﻿@model Nestora.ViewModels.AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="dashboard">
+
+    <div class="dashboard-header">
+
+        <div class="header-left">
+
+            <h1>Administration Dashboard</h1>
+
+            <p>
+                Manage users, properties and platform activity from one place.
+            </p>
+
+        </div>
+
+        <div class="header-right">
+
+            <div class="system-status">
+
+                <i data-lucide="shield-check"></i>
+
+                <span>System Online</span>
+
+            </div>
+
+            <div class="today-date">
+
+                <i data-lucide="calendar-days"></i>
+
+                @DateTime.Now.ToString("dddd, dd MMMM yyyy")
+
+            </div>
+
+        </div>
+
+    </div>
+    <div class="quick-actions">
+
+        <a asp-controller="Property"
+           asp-action="ListProperty"
+           class="quick-card">
+
+            <i data-lucide="plus-circle"></i>
+
+            <h3>Add Property</h3>
+
+            <p>Create a new property listing.</p>
+
+        </a>
+
+        <a asp-controller="Admin"
+           asp-action="Verification"
+           class="quick-card">
+
+            <i data-lucide="badge-check"></i>
+
+            <h3>Verify Listings</h3>
+
+            <p>Approve pending properties.</p>
+
+        </a>
+
+        <a asp-controller="Admin"
+           asp-action="Users"
+           class="quick-card">
+
+            <i data-lucide="users"></i>
+
+            <h3>Manage Users</h3>
+
+            <p>View and manage registered users.</p>
+
+        </a>
+
+        <a asp-controller="Admin"
+           asp-action="Statistics"
+           class="quick-card">
+
+            <i data-lucide="bar-chart-3"></i>
+
+            <h3>Statistics</h3>
+
+            <p>View platform analytics.</p>
+
+        </a>
+
+    </div>
+
+</div>
+
+<div class="dashboard-sections">
+
+    <div class="dashboard-card">
+
+        <h2>Recent Properties</h2>
+
+        <table class="admin-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Title</th>
+
+                    <th>City</th>
+
+                    <th>Price</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @foreach (var property in Model.RecentProperties)
+                {
+                    <tr>
+
+                        <td>@property.Title</td>
+
+                        <td>@property.City</td>
+
+                        <td>PKR @property.Price.ToString("N0")</td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="dashboard-card">
+
+        <h2>Recent Users</h2>
+
+        <table class="admin-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Name</th>
+
+                    <th>Email</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @foreach (var user in Model.RecentUsers)
+                {
+                    <tr>
+
+                        <td>@user.FullName</td>
+
+                        <td>@user.Email</td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

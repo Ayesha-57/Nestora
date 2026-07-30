@@ -1,0 +1,438 @@
+﻿@model Nestora.ViewModels.AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Statistics";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<link rel="stylesheet"
+      href="~/css/statistics.css"
+      asp-append-version="true" />
+<div class="analytics-page">
+
+    <!-- HEADER -->
+
+    <div class="analytics-header">
+
+        <span class="analytics-badge">
+            Platform Analytics
+        </span>
+
+        <h1>Statistics Dashboard</h1>
+
+        <p>
+            Monitor platform growth, user engagement and marketplace
+            performance with live statistics.
+        </p>
+
+    </div>
+
+    <!-- OVERVIEW -->
+
+    <div class="analytics-section">
+
+        <div class="section-header">
+
+            <h2>Platform Overview</h2>
+
+            <p>
+                Real-time platform statistics from the Nestora database.
+            </p>
+
+        </div>
+
+        <div class="statistics-grid">
+
+            <!-- Statistics Cards -->
+            <div class="stat-card">
+
+                <div class="stat-icon users">
+                    <i data-lucide="users"></i>
+                </div>
+
+                <div class="stat-content">
+
+                    <h2>@Model.TotalUsers</h2>
+
+                    <h4>Total Users</h4>
+
+                    <p>Registered accounts</p>
+
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-icon property">
+                    <i data-lucide="building-2"></i>
+                </div>
+
+                <div class="stat-content">
+
+                    <h2>@Model.TotalProperties</h2>
+
+                    <h4>Properties</h4>
+
+                    <p>Total listings</p>
+
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-icon favorite">
+                    <i data-lucide="heart"></i>
+                </div>
+
+                <div class="stat-content">
+
+                    <h2>@Model.TotalFavorites</h2>
+
+                    <h4>Favorites</h4>
+
+                    <p>Saved by users</p>
+
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-icon message">
+                    <i data-lucide="mail"></i>
+                </div>
+
+                <div class="stat-content">
+
+                    <h2>@Model.TotalMessages</h2>
+
+                    <h4>Messages</h4>
+
+                    <p>Customer inquiries</p>
+
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-icon verified">
+                    <i data-lucide="badge-check"></i>
+                </div>
+
+                <div class="stat-content">
+
+                    <h2>@Model.VerifiedProperties</h2>
+
+                    <h4>Verified</h4>
+
+                    <p>Approved properties</p>
+
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-icon pending">
+                    <i data-lucide="clock-3"></i>
+                </div>
+
+                <div class="stat-content">
+
+                    <h2>@Model.PendingProperties</h2>
+
+                    <h4>Pending</h4>
+
+                    <p>Awaiting review</p>
+
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-icon sale">
+                    <i data-lucide="badge-dollar-sign"></i>
+                </div>
+
+                <div class="stat-content">
+
+                    <h2>@Model.SaleProperties</h2>
+
+                    <h4>For Sale</h4>
+
+                    <p>Sale listings</p>
+
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-icon rent">
+                    <i data-lucide="key-round"></i>
+                </div>
+
+                <div class="stat-content">
+
+                    <h2>@Model.RentProperties</h2>
+
+                    <h4>For Rent</h4>
+
+                    <p>Rental listings</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- CHARTS -->
+
+
+    <div class="analytics-section">
+
+        <div class="section-header">
+
+            <h2>Performance Analytics</h2>
+
+            <p>Real-time charts generated from your database.</p>
+
+        </div>
+
+        <div class="charts-grid">
+
+            <div class="chart-card">
+
+                <h3>Sale vs Rent</h3>
+
+                <canvas id="saleRentChart"></canvas>
+
+            </div>
+
+            <div class="chart-card">
+
+                <h3>Verification Status</h3>
+
+                <canvas id="verificationChart"></canvas>
+
+            </div>
+
+            <div class="chart-card full-width">
+
+                <h3>Monthly Listings</h3>
+
+                <canvas id="monthlyChart"></canvas>
+
+            </div>
+
+            <div class="chart-card full-width">
+
+                <h3>Top Cities</h3>
+
+                <canvas id="cityChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="analytics-section">
+
+        <div class="section-header">
+
+            <h2>Platform Insights</h2>
+
+            <p>Automatically generated from platform data.</p>
+
+        </div>
+
+        <div class="insights-grid">
+
+            <div class="insight-card">
+
+                <i data-lucide="map-pinned"></i>
+
+                <h3>@Model.MostPopularCity</h3>
+
+                <span>Most Active City</span>
+
+            </div>
+
+            <div class="insight-card">
+
+                <i data-lucide="wallet"></i>
+
+                <h3>PKR @Model.AveragePropertyPrice.ToString("N0")</h3>
+
+                <span>Average Property Price</span>
+
+            </div>
+
+            <div class="insight-card">
+
+                <i data-lucide="gem"></i>
+
+                <h3>PKR @Model.HighestPropertyPrice.ToString("N0")</h3>
+
+                <span>Highest Property Price</span>
+
+            </div>
+
+            <div class="insight-card">
+
+                <i data-lucide="user-plus"></i>
+
+                <h3>@Model.NewUsersThisMonth</h3>
+
+                <span>New Users This Month</span>
+
+            </div>
+
+            <div class="insight-card">
+
+                <i data-lucide="house-plus"></i>
+
+                <h3>@Model.NewPropertiesThisMonth</h3>
+
+                <span>Properties Added This Month</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+    // Sale vs Rent
+    new Chart(document.getElementById('saleRentChart'), {
+
+        type: 'doughnut',
+
+        data: {
+
+            labels: ['Sale', 'Rent'],
+
+            datasets: [{
+
+                data: [@Model.SaleProperties, @Model.RentProperties]
+
+            }]
+
+        }
+
+    });
+
+    // Verification
+    new Chart(document.getElementById('verificationChart'), {
+
+        type: 'pie',
+
+        data: {
+
+            labels: ['Verified', 'Pending'],
+
+            datasets: [{
+
+                data: [@Model.VerifiedProperties, @Model.PendingProperties]
+
+            }]
+
+        }
+
+    });
+
+    // Monthly Listings
+    new Chart(document.getElementById('monthlyChart'), {
+
+        type: 'line',
+
+        data: {
+
+            labels: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.MonthLabels)),
+
+            datasets: [{
+
+                label: 'Properties',
+
+                data: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.MonthlyListings)),
+
+                borderWidth: 3,
+
+                fill: true,
+
+                tension: .35
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            plugins: {
+
+                legend: {
+
+                    display: false
+
+                }
+
+            }
+
+        }
+
+    });
+
+    // Top Cities
+    new Chart(document.getElementById('cityChart'), {
+
+        type: 'bar',
+
+        data: {
+
+            labels: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.CityLabels)),
+
+            datasets: [{
+
+                label: 'Properties',
+
+                data: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.CityPropertyCounts))
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            plugins: {
+
+                legend: {
+
+                    display: false
+
+                }
+
+            }
+
+        }
+
+    });
+
+</script>

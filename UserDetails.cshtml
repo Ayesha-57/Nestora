@@ -1,0 +1,147 @@
+﻿@model Nestora.ViewModels.UserDetailsViewModel
+
+@{
+    ViewData["Title"] = "User Details";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="user-profile-header">
+
+    <div class="avatar">
+
+        @Model.User.FullName.Substring(0, 1)
+
+    </div>
+
+    <div>
+
+        <h1>@Model.User.FullName</h1>
+
+        <p>@Model.User.Email</p>
+
+    </div>
+
+</div>
+
+<div class="profile-stats">
+
+    <div class="profile-card">
+
+        <i data-lucide="calendar-days"></i>
+
+        <h3>Joined</h3>
+
+        <p>@Model.User.CreatedAt.ToString("dd MMM yyyy")</p>
+
+    </div>
+
+    <div class="profile-card">
+
+        <i data-lucide="building-2"></i>
+
+        <h3>Properties</h3>
+
+        <p>@Model.Properties.Count</p>
+
+    </div>
+
+    <div class="profile-card">
+
+        <i data-lucide="shield-check"></i>
+
+        <h3>Role</h3>
+
+        <p>
+
+            @(User.IsInRole("Admin")
+                        ? "Administrator"
+                        : "User")
+
+        </p>
+
+    </div>
+
+</div>
+
+<div class="dashboard-card">
+
+    <h2>
+
+        Properties Listed
+
+    </h2>
+
+    @if (Model.Properties.Any())
+    {
+        <table class="admin-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Title</th>
+
+                    <th>City</th>
+
+                    <th>Price</th>
+
+                    <th></th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @foreach (var property in Model.Properties)
+                {
+                    <tr>
+
+                        <td>
+
+                            @property.Title
+
+                        </td>
+
+                        <td>
+
+                            @property.City
+
+                        </td>
+
+                        <td>
+
+                            PKR @property.Price.ToString("N0")
+
+                        </td>
+
+                        <td>
+
+                            <a asp-controller="Property"
+                               asp-action="Details"
+                               asp-route-id="@property.Id"
+                               class="table-btn view">
+
+                                View
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+    }
+    else
+    {
+        <p>
+
+            This user hasn't listed any properties yet.
+
+        </p>
+    }
+
+</div>

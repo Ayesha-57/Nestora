@@ -1,0 +1,101 @@
+﻿@model Nestora.Models.ContactMessages
+
+@{
+    ViewData["Title"] = "Message Details";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="page-header">
+
+    <div>
+
+        <h1>Message Details</h1>
+
+        <p>
+            Review customer inquiry and respond if required.
+        </p>
+
+    </div>
+
+</div>
+
+<div class="message-details-card">
+
+    <div class="message-info">
+
+        <div class="info-row">
+
+            <label>Name</label>
+
+            <span>@Model.Name</span>
+
+        </div>
+
+        <div class="info-row">
+
+            <label>Email</label>
+
+            <span>@Model.Email</span>
+
+        </div>
+
+        <div class="info-row">
+
+            <label>Subject</label>
+
+            <span>@Model.Subject</span>
+
+        </div>
+
+        <div class="info-row">
+
+            <label>Sent</label>
+
+            <span>@Model.SentAt.ToString("dd MMM yyyy hh:mm tt")</span>
+
+        </div>
+
+    </div>
+
+    <div class="message-body">
+
+        <h3>Message</h3>
+
+        <p>@Model.Message</p>
+
+    </div>
+
+    <div class="message-actions">
+
+        <a href="mailto:@Model.Email?subject=Re: @Model.Subject"
+           class="reply-btn">
+
+            <i data-lucide="reply"></i>
+
+            Reply
+
+        </a>
+
+        <a asp-action="DeleteMessage"
+           asp-route-id="@Model.Id"
+           class="delete-btn"
+           onclick="return confirm('Delete this message?')">
+
+            <i data-lucide="trash-2"></i>
+
+            Delete
+
+        </a>
+
+        <a asp-action="Messages"
+           class="back-btn">
+
+            <i data-lucide="arrow-left"></i>
+
+            Back
+
+        </a>
+
+    </div>
+
+</div>

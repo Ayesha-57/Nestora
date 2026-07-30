@@ -1,0 +1,167 @@
+﻿@model IEnumerable<Nestora.Models.Property>
+
+@{
+    ViewData["Title"] = "Manage Properties";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="success-alert">
+
+        @TempData["Success"]
+
+    </div>
+}
+
+<div class="page-top">
+
+    <h1>Manage Properties</h1>
+
+    <form method="get" class="search-form">
+
+        <input type="text"
+               name="search"
+               placeholder="Search property..." />
+
+        <select name="verified">
+
+            <option value="">All</option>
+
+            <option value="true">
+                Verified
+            </option>
+
+            <option value="false">
+                Pending
+            </option>
+
+        </select>
+
+        <button>
+
+            Search
+
+        </button>
+
+    </form>
+
+</div>
+
+<div class="admin-table-card">
+
+    <table class="admin-table">
+
+        <thead>
+
+            <tr>
+
+                <th>Image</th>
+
+                <th>Title</th>
+
+                <th>City</th>
+
+                <th>Price</th>
+
+                <th>Status</th>
+
+                <th>Actions</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            @foreach (var property in Model)
+            {
+                <tr>
+
+                    <td>
+
+                        <img src="@property.ImageUrl"
+                             class="property-thumb" />
+
+                    </td>
+
+                    <td>
+
+                        @property.Title
+
+                    </td>
+
+                    <td>
+
+                        @property.City
+
+                    </td>
+
+                    <td>
+
+                        PKR @property.Price.ToString("N0")
+
+                    </td>
+
+                    <td>
+
+                        @if (!property.IsVerified)
+                        {
+                            <a asp-action="Verify"
+                               asp-route-id="@property.Id"
+                               class="table-btn verify">
+
+                                Verify
+
+                            </a>
+                        }
+                        else
+                        {
+                            <span class="verified-label">
+
+                                ✔ Verified
+
+                            </span>
+                        }
+
+                    </td>
+
+                    <td>
+
+                        <a asp-controller="Property"
+                           asp-action="Details"
+                           asp-route-id="@property.Id"
+                           class="table-btn view">
+
+                            View
+
+                        </a>
+
+                        <a asp-controller="Admin"
+                           asp-action="Verify"
+                           asp-route-id="@property.Id"
+                           class="table-btn verify">
+
+                            Verify
+
+                        </a>
+
+                        <a asp-action="DeleteProperty"
+                           asp-route-id="@property.Id"
+                           class="table-btn delete"
+                           onclick="return confirm('Are you sure you want to delete this property?');">
+
+                            Delete
+
+                        </a>
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>

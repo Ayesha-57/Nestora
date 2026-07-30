@@ -1,0 +1,141 @@
+﻿@model IEnumerable<Nestora.ViewModels.UserManagementViewModel>
+
+@{
+    ViewData["Title"] = "Manage Users";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="page-top">
+
+    <h1>Manage Users</h1>
+
+    <form method="get" class="search-form">
+
+        <input type="text"
+               name="search"
+               placeholder="Search users..." />
+
+        <button>
+
+            Search
+
+        </button>
+
+    </form>
+
+</div>
+
+<div class="admin-table-card">
+
+<table class="admin-table">
+
+<thead>
+
+<tr>
+
+<th>User</th>
+
+<th>Email</th>
+
+<th>Role</th>
+
+<th>Properties</th>
+
+<th>Joined</th>
+
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+@foreach(var user in Model)
+{
+<tr>
+
+<td>
+
+<div class="user-cell">
+
+<div class="user-avatar">
+
+@(string.IsNullOrEmpty(user.FullName) ? "?" : user.FullName.Substring(0,1))
+
+</div>
+
+@user.FullName
+
+</div>
+
+</td>
+
+<td>
+
+@user.Email
+
+</td>
+
+<td>
+
+@if(user.IsAdmin)
+{
+<span class="role-admin">
+
+Admin
+
+</span>
+}
+else
+{
+<span class="role-user">
+
+User
+
+</span>
+}
+
+</td>
+
+<td>
+
+@user.PropertyCount
+
+</td>
+
+<td>
+
+@user.JoinedDate.ToString("dd MMM yyyy")
+
+</td>
+
+<td>
+
+                        <a asp-action="UserDetails"
+                           asp-route-id="@user.UserId"
+                           class="table-btn view">
+
+                            View
+
+                        </a>
+
+<a asp-action="DeleteUser"
+   asp-route-id="@user.UserId"
+   class="table-btn delete"
+   onclick="return confirm('Delete this user?')">
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+}
+
+</tbody>
+
+</table>
+
+</div>
